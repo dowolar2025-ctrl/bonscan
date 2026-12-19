@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BonScan</title><meta name="theme-color" content="#103639"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BonScan">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#103639;color:#f8fff8;font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:480px;margin:auto;padding:calc(env(safe-area-inset-top) + 22px) 24px calc(env(safe-area-inset-bottom) + 16px);min-height:100svh;display:flex;flex-direction:column}header,button,.row{display:flex;align-items:center;gap:10px}header{font-weight:750;font-size:23px;letter-spacing:-.8px}button,a{color:inherit;touch-action:manipulation}button{background:none;border:0;justify-content:center;cursor:pointer;font:inherit;font-weight:600;min-height:48px;border-radius:16px;padding:10px}button:active{transform:scale(.98)}button:disabled{opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #ffab74}header button{margin-left:auto;font-size:15px;color:#c6e2d9}section{text-align:center;margin:auto 0}h1{font-size:clamp(32px,9vw,42px);line-height:1.04;letter-spacing:-1.6px;margin:12px 0}p,footer{color:#c6ded8;line-height:1.5;margin:10px auto 26px;max-width:315px}footer{margin:20px auto 0;font-size:13px;text-align:center}.primary,.secondary{width:100%;min-height:61px;font-size:18px}.primary{background:#a6f4c8;color:#103639}.secondary{margin-top:10px;background:#204649}svg{width:25px;height:25px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.art{height:clamp(160px,35svh,310px);width:100%;stroke:none;display:block;margin:auto}img{max-width:100%;max-height:34svh;object-fit:contain;border-radius:5px}input[type=text]{border:1px solid #65837d;background:#183e40;color:white;border-radius:12px;width:100%;font:inherit;padding:15px;margin:10px 0 16px}input::placeholder{color:#b4cbc7}.row{justify-content:space-between;font-size:15px}#msg{margin:12px auto;font-size:16px;font-weight:500;color:#ffe1bc}#msg:empty{display:none}dialog{border:none;border-radius:22px;width:min(90%,420px);background:#f6faf3;color:#103639;padding:24px;line-height:1.5}dialog::backdrop{background:#061a1bc9}dialog h2{margin:0}li{margin:10px 0}ol{padding-left:22px}#pdf{overflow-wrap:anywhere} [hidden]{display:none!important}
+</style></head>
+<body><main><header><svg viewBox="0 0 24 24" style="color:#a6f4c8;width:33px;height:33px"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M6 12h12M9 8h6m-6 8h4"/></svg>BonScan<button id="help">Uitleg <svg viewBox="0 0 24 24" style="width:19px"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"/></svg></button></header>
+<section id="home">
+<svg class="art" viewBox="0 0 320 280" aria-hidden="true">
+<circle cx="160" cy="142" r="119" fill="#184143"/>
+<path stroke="#81cab0" stroke-width="4" d="M50 92V62q0-12 12-12h30m136 0h30q12 0 12 12v30M50 188v30q0 12 12 12h30m136 0h30q12 0 12-12v-30"/>
+<g transform="rotate(9 160 140)"><path fill="#092b2d" d="M98 49h139v205H98z"/><path fill="#fffdf3" d="M90 32h140v210l-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8z"/>
+<path stroke="#264e4c" stroke-width="7" d="M141 57h38m-68 33h48m38 0h12m-98 17h61m25 0h12m-98 17h38m48 0h12m-98 40h29m42 0h27"/>
+<path stroke="#91aaa0" stroke-dasharray="3 5" d="M109 73h102m-102 72h102"/>
+<path stroke="#264e4c" stroke-width="24" stroke-linecap="butt" stroke-dasharray="2 2 4 3 1 3 2 1 5 2" d="M119 202h82"/></g>
+<rect x="34" y="130" width="252" height="22" rx="11" fill="#4ef4ac" opacity=".28"/><path stroke="#72ffbd" stroke-width="4" d="M37 141h246"/>
+<circle cx="228" cy="207" r="29" fill="#ffb57e"/><path stroke="#103639" stroke-width="5" d="m216 207 8 8 16-17"/></svg>
+<h1>Bon scannen</h1><p>Leg de bon plat en zorg dat ook het totaalbedrag op de foto staat.</p>
+<button class="primary" id="snap"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>Maak een foto</button>
+<button class="secondary" id="pick"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-5 4 4 5-6 4 5"/></svg>Kies foto of pdf</button></section>
+<section hidden id="review"><h1>Bon controleren</h1><img id="preview" alt="Je bon" hidden><p id="pdf" hidden></p>
+<div class="row"><button id="reset">Terug</button><button id="rotate">↻ Draaien</button></div>
+<input type="text" maxlength="48" id="note" aria-label="Omschrijving" placeholder="Omschrijving (optioneel)">
+<button class="primary" id="share"><svg viewBox="0 0 24 24"><path d="M8 9H4v12h16V9h-4M12 15V2m-5 5 5-5 5 5"/></svg>Deel met Drive</button>
+<p style="font-size:15px;margin:10px auto">Kies Google Drive, dan ‘In te dienen’ en tik op ‘Uploaden’.</p><button id="next" style="width:100%" hidden>Volgende bon</button></section>
+<div id="msg" role="status"></div><footer>Je bon blijft op je toestel tot je hem deelt.</footer>
+<input hidden id="camera" type="file" accept="image/*" capture="environment"><input hidden id="files" type="file" accept="image/*,application/pdf">
+<dialog><h2>Zo werkt BonScan</h2><ol><li>Installeer Google Drive op je iPhone en meld je aan.</li><li>Open BonScan in Safari. Tik op Delen en kies ‘Zet op beginscherm’.</li><li>Fotografeer één bon of kies een pdf. Controleer of alles leesbaar is.</li><li>Tik op ‘Deel met Drive’. Kies Drive, open Declaraties → In te dienen en tik op ‘Uploaden’.</li><li>Controleer in Drive of de bon er staat. Je declareert hem later in YouServe.</li></ol><button class="primary" id="close">Begrepen</button></dialog></main>
+<script src="app.js"></script></body></html>
